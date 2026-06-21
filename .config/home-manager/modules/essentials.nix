@@ -32,6 +32,7 @@ in
       zoxide
       go-task
       eza
+      yadm
     ];
   };
 }

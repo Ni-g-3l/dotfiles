@@ -173,6 +173,8 @@
     "discord" = "flatpak run --branch=stable com.discordapp.Discord";
     "spotify" = "flatpak run --branch=stable com.spotify.Client";
     "bitwarden" = "flatpak run --branch=stable com.bitwarden.desktop";
+    "bambu-studio" = "flatpak run --branch=stable com.bambulab.BambuStudio";
+    "freecad" = "flatpak run --branch=stable org.freecad.FreeCAD";
   };
 
   #############################################################################
@@ -224,6 +226,8 @@
     discord = true;
     spotify = true;
     bitwarden = true;
+    bambu-studio = true;
+    freecad = true;
   };
 
   #############################################################################

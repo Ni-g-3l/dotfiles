@@ -20,6 +20,8 @@ let
     (lib.optionals cfg.discord [ "com.discordapp.Discord" ])
     (lib.optionals cfg.spotify [ "com.spotify.Client" ])
     (lib.optionals cfg.bitwarden [ "com.bitwarden.desktop" ])
+    (lib.optionals cfg.bambu-studio [ "com.bambulab.BambuStudio" ])
+    (lib.optionals cfg.freecad [ "org.freecad.FreeCAD" ])
   ];
 
   # Generate bash commands for each flatpak package
@@ -48,6 +50,8 @@ in
     discord = lib.mkEnableOption "Discord messaging";
     spotify = lib.mkEnableOption "Spotify music streaming";
     bitwarden = lib.mkEnableOption "Bitwarden password manager";
+    bambu-studio = lib.mkEnableOption "Bambu Studio 3D printing";
+    freecad = lib.mkEnableOption "FreeCAD 3D CAD modeler";
   };
 
   config = lib.mkIf cfg.enable {
