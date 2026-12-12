@@ -156,7 +156,7 @@
   home.shellAliases = {
     "s." = "source ~/.bashrc";
     "cd" = "z";
-    "u." = "sudo apt-get update && sudo apt-get upgrade -y && sudo apt-get dist-upgrade -y";
+    "u." = "$HOME/.config/home-manager/scripts/update_laptop.sh";
     "g." = "git";
     "d." = "btm";
     "f." = "yazi";
