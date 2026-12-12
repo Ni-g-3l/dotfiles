@@ -39,6 +39,21 @@
     "light": "JetBrains Icons Dark",
     "dark": "JetBrains Icons Dark"
   },
+  "agent": {
+    "dock": "right",
+    "threads_sidebar": {
+      "position": "right"
+    }
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "button": false
+  },
   "collaboration_panel": {
     "dock": "left",
     "button": false
