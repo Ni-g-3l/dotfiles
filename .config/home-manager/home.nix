@@ -105,7 +105,11 @@
 
   programs.bash = {
     enable = true;
-    initExtra = builtins.readFile ./config/userbashrc;
+    initExtra = ''
+      if [ -z "$__HM_SESS_VARS_SOURCED" ]; then
+        . "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh"
+      fi
+    '' + builtins.readFile ./config/userbashrc;
   };
 
   #############################################################################
@@ -203,6 +207,7 @@
     EDITOR = "micro";
     CARGO_HOME = "$HOME/.cargo";
     RUSTUP_HOME = "$HOME/.rustup";
+    PATH = "$HOME/.local/bin:$PATH";
   };
 
   #############################################################################
