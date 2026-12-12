@@ -23,9 +23,9 @@ in
 
       # Additional CLI tools
       bottom
+      rio
       fzf
       lazygit
-      micro
       ripgrep
       starship
       zellij

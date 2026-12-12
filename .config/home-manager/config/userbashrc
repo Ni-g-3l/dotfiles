@@ -5,3 +5,4 @@
 eval "$(zellij setup --generate-auto-start bash)"
 
 # Additional shell setup
+PATH="$HOME/.local/bin:$PATH"

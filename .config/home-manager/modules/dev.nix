@@ -18,7 +18,6 @@ in
     home.packages = with pkgs; [
       rustup
       cmake
-      vlang
       hugo
     ] ++ lib.optionals cfg.docker [
       docker
