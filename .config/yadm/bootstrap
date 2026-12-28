@@ -38,7 +38,7 @@ while IFS= read -r app; do
 done < flatpaks.txt
 
 ./extras.sh
-./install-nothing-gnome.sh
+./install-theme.sh
 
 # Force GDM to Wayland only (no X11 session entries).
 if [ -f /etc/gdm3/custom.conf ]; then

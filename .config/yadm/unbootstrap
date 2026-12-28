@@ -11,15 +11,14 @@ if [[ "${1:-}" != "--yes" ]]; then
   [[ "$answer" == y || "$answer" == Y ]] || exit 0
 fi
 
-# 1. NothingOS GNOME theme (restore previous gsettings).
+# 1. NothingOS GNOME theme (restore previous gsettings; theme files are yadm-tracked).
 STATE="$HOME/.local/state/nothing-gnome-prev"
 if [ -f "$STATE" ]; then
   read -r prev_gtk prev_shell < "$STATE"
   gsettings set org.gnome.desktop.interface gtk-theme "$prev_gtk"
   gsettings set org.gnome.shell.extensions.user-theme name "$prev_shell"
+  rm -f "$STATE"
 fi
-rm -rf "$HOME/.themes/NothingOS-GTK" "$HOME/.themes/NothingOS-Shell" \
-       "$HOME/Pictures/NothingOS" "$HOME/nothingos-gnome-manjaro" "$STATE"
 
 # 2. Extras binaries and the yazi/docker apt repos.
 rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"

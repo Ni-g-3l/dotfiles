@@ -15,7 +15,7 @@ yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 
 ## NothingOS GNOME theme
 
-`install-nothing-gnome.sh` applies the GTK + Shell CSS and wallpapers from [nothingos-gnome-manjaro](https://github.com/HyenaDesign/nothingos-gnome-manjaro) via the `user-theme` extension (Eww is X11-only and skipped). Previous theme settings are saved to `~/.local/state/nothing-gnome-prev` and restored by `unbootstrap`.
+The GTK + Shell CSS and wallpapers are tracked directly in this repo under `~/.themes/NothingOS-*` and `~/Pictures/NothingOS` (no external clone). `install-theme.sh` applies them via the `user-theme` extension; previous theme settings are saved to `~/.local/state/nothing-gnome-prev` and restored by `unbootstrap`.
 
 ## Clean removal
 
@@ -38,4 +38,5 @@ yadm bootstrap      # or ~/.config/yadm/update.sh for apt/flatpak upgrades
 * bash (`.bashrc`, `.profile`)
 * bottom, micro, nix, rio, starship, zed, zellij
 * nvim (`.config/nvim/init.vim`)
+* NothingOS GNOME theme (`.themes/NothingOS-GTK`, `.themes/NothingOS-Shell`, `~/Pictures/NothingOS`)
 * `.gitconfig`
