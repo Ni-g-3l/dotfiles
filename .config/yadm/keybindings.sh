@@ -48,18 +48,8 @@ for p in $paths; do
 done
 gsettings set "$SCHEMA" custom-keybindings "${formatted%, }]"
 
-# Hide the Zorin dock while keeping the panel/clock.
-python3 - <<'PY'
-import json, subprocess
-key = 'org.gnome.shell.extensions.zorin-taskbar'
-raw = subprocess.check_output(['gsettings', 'get', key, 'panel-element-positions'], text=True).strip().strip("'")
-data = json.loads(raw)
-for elements in data.values():
-    for element in elements:
-        if element.get('element') == 'taskbar':
-            element['visible'] = False
-subprocess.check_call(['gsettings', 'set', key, 'panel-element-positions', json.dumps(data, separators=(',', ':'))])
-PY
+# Hide the Zorin taskbar/dock (restores stock GNOME top panel).
+gnome-extensions disable zorin-taskbar@zorinos.com 2>/dev/null || true
 
 # Bare Super is Mutter's overlay-key; gsd cannot bind modifier-only shortcuts,
 # so use the "Super Key" extension to run Vicinae on Super.
