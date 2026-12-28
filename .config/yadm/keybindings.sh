@@ -88,8 +88,10 @@ cp "$HOME/.local/share/gnome-shell/extensions/$TOPBAR_UUID/schemas/org.gnome.she
    "$HOME/.local/share/glib-2.0/schemas/"
 glib-compile-schemas "$HOME/.local/share/glib-2.0/schemas/"
 gsettings set org.gnome.shell.extensions.super-key overlay-key-action 'vicinae toggle'
-gsettings set org.gnome.shell.extensions.hidetopbar mouse-sensitive true
+# Hover-reveal creates a pointer barrier that traps the cursor on stacked dual monitors.
+gsettings set org.gnome.shell.extensions.hidetopbar mouse-sensitive false
 gsettings set org.gnome.shell.extensions.hidetopbar enable-intellihide false
+gsettings set org.gnome.shell.extensions.hidetopbar shortcut-keybind "['<Super>t']"
 python3 - "$UUID" "$TOPBAR_UUID" <<'PY'
 import ast, subprocess, sys
 cur = subprocess.check_output(['gsettings', 'get', 'org.gnome.shell', 'enabled-extensions'], text=True).strip()
