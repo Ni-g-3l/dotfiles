@@ -38,7 +38,7 @@ upsert() {
   gsettings set "$CUSTOM:$path" command "$command"
 }
 
-upsert 'Terminal'   '<Control>2'           'gnome-terminal'
+upsert 'Terminal'   '<Control>twosuperior' 'gnome-terminal'
 upsert 'Screenshot' '<Super><Shift>s'      'gnome-screenshot --interactive'
 upsert 'Explorer'   '<Super>e'             'nautilus'
 
