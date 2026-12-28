@@ -1,6 +1,0 @@
-/* Nothing OS palette for GTK3 apps that don't use NothingOS-GTK. */
-@define-color theme_selected_bg_color #d71921;
-@define-color theme_selected_fg_color #ffffff;
-@define-color accent_color #d71921;
-@define-color bg_color #000000;
-@define-color fg_color #ffffff;

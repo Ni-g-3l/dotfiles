@@ -11,18 +11,9 @@ if [[ "${1:-}" != "--yes" ]]; then
   [[ "$answer" == y || "$answer" == Y ]] || exit 0
 fi
 
-# 1. Nothing OS theme settings (theme files are yadm-tracked).
-STATE="$HOME/.local/state/nothing-gnome-prev"
-if [ -f "$STATE" ]; then
-  mapfile -t prev < "$STATE"
-  [ -n "${prev[0]:-}" ] && gsettings set org.gnome.desktop.interface gtk-theme "${prev[0]}"
-  [ -n "${prev[1]:-}" ] && gsettings set org.gnome.shell.extensions.user-theme name "${prev[1]}"
-  [ -n "${prev[2]:-}" ] && gsettings set org.gnome.desktop.interface icon-theme "${prev[2]}"
-  [ -n "${prev[3]:-}" ] && gsettings set org.gnome.desktop.interface font-name "${prev[3]}"
-  [ -n "${prev[4]:-}" ] && gsettings set org.gnome.desktop.interface document-font-name "${prev[4]}"
-  [ -n "${prev[5]:-}" ] && gsettings set org.gnome.desktop.interface color-scheme "${prev[5]}"
-  rm -f "$STATE"
-fi
+# 1. Agata theme (restore previous gsettings and uninstall theme).
+./install-theme.sh --remove
+rm -rf "$HOME/.local/share/agata-gtk-theme"
 
 # 2. Extras binaries and the yazi/docker apt repos.
 rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
