@@ -26,4 +26,11 @@ gsettings set "$KEY" highlight-background-color '#ebdbb2'
 gsettings set "$KEY" highlight-foreground-color '#282828'
 
 gsettings set org.gnome.desktop.interface icon-theme 'gruvbox-dark-icons-gtk'
-echo "Gruvbox Dark terminal palette and icons applied."
+
+WALLPAPER="$HOME/Pictures/Wallpapers/gruvbox-wallhaven-2e2xyx.jpg"
+if [ -f "$WALLPAPER" ]; then
+  gsettings set org.gnome.desktop.background picture-uri "file://$WALLPAPER"
+  gsettings set org.gnome.desktop.background picture-uri-dark "file://$WALLPAPER"
+  gsettings set org.gnome.desktop.background picture-options 'zoom'
+fi
+echo "Gruvbox Dark terminal palette, icons and wallpaper applied."
