@@ -14,7 +14,9 @@ file
 flatpak
 fuse3
 git
+gnome-screenshot
 gnome-shell-extensions
+gnome-terminal
 gnome-tweaks
 gnupg2
 htop
