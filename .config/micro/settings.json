@@ -1,8 +1,8 @@
 {
-  "colorscheme": "gruvbox",
-  "lsp.server": "python=pyls,cpp=clangd",
-  "lsp.formatOnSave": true,
-  "lsp.tabcompletion": true,
-  "lsp.ignoreTriggerCharacters": "completion,signature",
-  "lsp.autocompleteDetails": false
+    "colorscheme": "gruvbox",
+    "lsp.autocompleteDetails": false,
+    "lsp.formatOnSave": true,
+    "lsp.ignoreTriggerCharacters": "completion,signature",
+    "lsp.server": "python=pyls,cpp=clangd",
+    "lsp.tabcompletion": true
 }
