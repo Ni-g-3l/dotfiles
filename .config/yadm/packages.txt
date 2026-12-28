@@ -9,8 +9,6 @@ cliphist
 cmake
 curl
 dolphin
-docker-compose-v2
-docker.io
 eza
 fd-find
 file
