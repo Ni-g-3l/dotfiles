@@ -29,10 +29,12 @@ EOF
 sudo apt-get update
 xargs -a packages.txt sudo apt-get install -y
 
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+# Use the apt-built flatpak: the Nix profile's copy looks for
+# /run/wrappers/bin/fusermount3, which does not exist outside NixOS.
+/usr/bin/flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 while IFS= read -r app; do
   [[ -z "$app" || "$app" == \#* ]] && continue
-  flatpak install -y --or-update flathub "$app"
+  /usr/bin/flatpak install -y --or-update flathub "$app"
 done < flatpaks.txt
 
 ./extras.sh

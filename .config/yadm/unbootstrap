@@ -38,10 +38,10 @@ sudo rm -f /etc/apt/sources.list.d/yazi.list /usr/share/keyrings/yazi-keyring.gp
 sudo rm -f /etc/apt/sources.list.d/docker.list /etc/apt/keyrings/docker.asc
 
 # 3. Flatpaks (app data in ~/.var/app is kept).
-if command -v flatpak >/dev/null 2>&1; then
+if [ -x /usr/bin/flatpak ]; then
   while IFS= read -r app; do
     [[ -z "$app" || "$app" == \#* ]] && continue
-    flatpak uninstall -y "$app" 2>/dev/null || true
+    /usr/bin/flatpak uninstall -y "$app" 2>/dev/null || true
   done < flatpaks.txt
 fi
 
