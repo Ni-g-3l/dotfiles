@@ -39,6 +39,10 @@ gsettings set org.gnome.desktop.interface gtk-theme 'Gruvbox-Dark-Soft'
 gsettings set org.gnome.shell.extensions.user-theme name 'Gruvbox-Dark-Soft'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
+if command -v vicinae >/dev/null 2>&1; then
+  vicinae theme set gruvbox-dark
+fi
+
 WALLPAPER="$HOME/Pictures/Wallpapers/gruvbox-wallhaven-2e2xyx.jpg"
 if [ -f "$WALLPAPER" ]; then
   gsettings set org.gnome.desktop.background picture-uri "file://$WALLPAPER"
