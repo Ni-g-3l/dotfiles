@@ -20,7 +20,7 @@ yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 ~/.config/yadm/unbootstrap --yes
 ```
 
-Removes everything bootstrap installed (apt packages, PPAs, Flatpaks, extras binaries). Keeps yadm, Nix (for the Smode GLU paths), yadm-managed dotfiles and Flatpak app data.
+Removes everything bootstrap installed (apt packages, PPAs, Flatpaks, extras binaries). Keeps yadm, Nix (for the Smode GLU paths), yadm-managed dotfiles, Flatpak app data, and the GDM Wayland setting.
 
 ## Update existing machine
 
