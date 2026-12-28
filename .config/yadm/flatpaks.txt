@@ -1,0 +1,10 @@
+org.blender.Blender
+org.darktable.Darktable
+org.gimp.GIMP
+com.discordapp.Discord
+com.spotify.Client
+com.bitwarden.desktop
+com.bambulab.BambuStudio
+org.freecad.FreeCAD
+dev.zed.Zed
+app.zen_browser.zen

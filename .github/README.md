@@ -2,28 +2,27 @@
 
 # Dotfiles
 
-This repository contains all dotfiles.
+Plain dotfiles managed with [yadm](https://yadm.io/), bootstrapped with apt + Flatpak (no Nix / Home Manager).
 
-## Installation
-
-1. Install yadm
+## Install on a new machine
 
 ```bash
 sudo apt install yadm
-```
-2. Clone this repo 
-
-```bash
-yadm clone git@github.com:Ni-g-3l/dotfiles.git
+yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 ```
 
-3. Sync with current device
+`bootstrap` installs everything in `packages.txt`, `flatpaks.txt` and the few CLI tools in `extras.sh` that aren't in Ubuntu apt. To add a dependency, add one line to the matching list and run `yadm bootstrap`.
+
+## Update existing machine
+
 ```bash
-yadm boostrap
 yadm pull
+yadm bootstrap      # or ~/.config/yadm/update.sh for apt/flatpak upgrades
 ```
-## Available Configs
 
-* [nvim](https://neovim.io/)
-* [vscode](https://code.visualstudio.com/)
+## Included configs
 
+* bash (`.bashrc`, `.profile`)
+* bottom, micro, nix, rio, starship, zed, zellij
+* nvim (`.config/nvim/init.vim`)
+* `.gitconfig`
