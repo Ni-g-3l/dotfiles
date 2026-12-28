@@ -39,6 +39,7 @@ done < flatpaks.txt
 
 ./extras.sh
 ./keybindings.sh
+./terminal-theme.sh
 
 # Force GDM to Wayland only (no X11 session entries).
 if [ -f /etc/gdm3/custom.conf ]; then

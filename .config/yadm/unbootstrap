@@ -11,7 +11,8 @@ if [[ "${1:-}" != "--yes" ]]; then
   [[ "$answer" == y || "$answer" == Y ]] || exit 0
 fi
 
-# 1. Extras binaries and the yazi/docker apt repos.
+# 1. Extras binaries, icon theme and the yazi/docker apt repos.
+rm -rf "$HOME/.icons/gruvbox-dark-icons-gtk"
 rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
 rm -rf "$HOME/.local/zed.app"
 rm -f "$HOME/.local/share/applications/dev.zed.Zed.desktop"

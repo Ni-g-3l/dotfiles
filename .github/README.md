@@ -13,6 +13,10 @@ yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 
 `bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`) and Docker's official apt repo, then installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the CLI tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, plus starship, lazygit, task, yazi, zellij). To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
 
+## Gruvbox Dark terminal + icons
+
+`terminal-theme.sh` applies the [Gruvbox Dark](https://terminalcolors.com/themes/gruvbox/dark/) palette to GNOME Terminal (`#282828` background, `#ebdbb2` foreground, 16-color palette) and installs the `gruvbox-dark-icons-gtk` icon theme.
+
 ## Clean removal
 
 ```bash
