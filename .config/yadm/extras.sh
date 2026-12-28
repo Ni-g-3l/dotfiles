@@ -36,3 +36,7 @@ fi
 if ! need zellij; then
   cargo install --locked zellij
 fi
+
+if ! need vicinae; then
+  curl -fsSL https://vicinae.com/install | bash -s -- --prefix "$HOME/.local"
+fi

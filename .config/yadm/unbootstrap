@@ -14,7 +14,9 @@ fi
 # 1. Extras binaries, icon theme and the yazi/docker apt repos.
 rm -rf "$HOME/.icons/gruvbox-dark-icons-gtk" "$HOME/.local/share/gruvbox-gtk-theme" "$HOME/.themes/Gruvbox-Dark-Soft"
 [ -L "$HOME/.config/gtk-4.0" ] && rm -f "$HOME/.config/gtk-4.0"
-rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
+rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed" "$HOME/.local/bin/vicinae"
+rm -rf "$HOME/.local/lib/vicinae" "$HOME/.local/share/vicinae" "$HOME/.local/share/systemd/user/vicinae.service" \
+       "$HOME/.local/share/applications/vicinae.desktop" "$HOME/.local/share/icons/hicolor/512x512/apps/vicinae.png"
 rm -rf "$HOME/.local/zed.app"
 rm -f "$HOME/.local/share/applications/dev.zed.Zed.desktop"
 if command -v cargo >/dev/null 2>&1; then
