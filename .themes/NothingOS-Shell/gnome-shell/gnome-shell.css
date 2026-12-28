@@ -8,16 +8,43 @@
 @define-color warning_color #fffa65;
 @define-color error_color #ff4545;
 
-/* Panel (top bar) */
-/* Force dark Shell surfaces and light text over Zorin's light-style overrides. */
+/* Force dark Shell style with white icons/text over Zorin's light base sheet. */
+stage {
+  color: #ffffff !important;
+}
+
 #panel,
+.popup-menu-content,
+.candidate-popup-content,
 .quick-settings,
-.quick-settings .quick-toggle,
 .calendar,
 .notification-banner,
 .search-entry {
-  background-color: @bg_color !important;
-  color: @fg_color !important;
+  background-color: rgba(0, 0, 0, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+#panel .panel-button,
+#panel .panel-button .system-status-icon,
+.quick-toggle,
+.quick-menu-toggle,
+.quick-toggle-icon,
+.popup-menu-icon,
+.icon-button,
+.system-status-icon {
+  color: #ffffff !important;
+}
+
+.quick-toggle:hover,
+.icon-button:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.quick-toggle:checked,
+.quick-menu-toggle:checked,
+.quick-toggle:active {
+  background-color: rgba(215, 25, 33, 0.35) !important;
 }
 
 #panel {
@@ -25,11 +52,6 @@
   font-family: 'Nothing', sans-serif;
   height: 32px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.quick-settings .quick-toggle:checked,
-.quick-settings .quick-toggle:active {
-  background-color: @accent_bg_color !important;
 }
 
 #panel .panel-button {
