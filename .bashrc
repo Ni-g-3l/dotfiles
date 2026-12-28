@@ -8,7 +8,6 @@ shopt -s extglob
 shopt -s globstar
 shopt -s checkjobs
 
-export EDITOR=micro
 export CARGO_HOME="$HOME/.cargo"
 export RUSTUP_HOME="$HOME/.rustup"
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
@@ -16,25 +15,16 @@ export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 alias -- ..='cd ..'
 alias -- ...='cd ../..'
 alias -- ....='cd ../../..'
-alias -- bambu-studio='flatpak run --branch=stable com.bambulab.BambuStudio'
-alias -- bitwarden='flatpak run --branch=stable com.bitwarden.desktop'
-alias -- blender='flatpak run --branch=stable org.blender.Blender'
-alias -- c.=cargo
-alias -- darktable='flatpak run --branch=stable org.darktable.Darktable'
-alias -- discord='flatpak run --branch=stable com.discordapp.Discord'
 alias -- e.='$EDITOR'
 alias -- f.=yazi
-alias -- freecad='flatpak run --branch=stable org.freecad.FreeCAD'
 alias -- g.=git
-alias -- gimp='flatpak run --branch=stable org.gimp.GIMP'
+alias -- ls='eza'
 alias -- l='eza --icons'
 alias -- la='eza -a --icons'
 alias -- lg.=lazygit
 alias -- ll='eza -la --icons --git'
 alias -- r.=rustc
 alias -- s.='source ~/.bashrc'
-alias -- spotify='flatpak run --branch=stable com.spotify.Client'
-alias -- t.=task
 alias -- u.='$HOME/.config/yadm/update.sh'
 
 if [[ ! -v BASH_COMPLETION_VERSINFO ]] && [ -f /etc/bash_completion ]; then
