@@ -13,15 +13,6 @@ export CARGO_HOME="$HOME/.cargo"
 export RUSTUP_HOME="$HOME/.rustup"
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
-# Smode needs FFmpeg 8 headers built for this host's glibc plus pinned Nix GLU.
-# shortcut: /nix/store GLU paths stay pinned for Smode builds, replace with distro GLU/FFmpeg when the build moves off Nix.
-export SMODE_LIBS="$HOME/.local/ffmpeg8/lib:/nix/store/86z8bc30bmjv47dz2hddlazs7sm4p79g-glu-9.0.3/lib"
-export LIBRARY_PATH="$SMODE_LIBS"
-export LD_LIBRARY_PATH="$SMODE_LIBS"
-export CMAKE_BUILD_RPATH="$SMODE_LIBS"
-export CPLUS_INCLUDE_PATH="/nix/store/4hkzwvb1rw92z0xsf5gyl84myrby7s8g-glu-9.0.3-dev/include"
-export CMAKE_PREFIX_PATH="/usr"
-
 alias -- ..='cd ..'
 alias -- ...='cd ../..'
 alias -- ....='cd ../../..'
