@@ -32,3 +32,14 @@ fi
 if ! need zellij || ! need rio; then
   cargo install --locked zellij rioterm
 fi
+
+# Quickshell >= 0.3 needs Qt >= 6.6; Ubuntu 24.04 ships Qt 6.4, so use the
+# nixpkgs build (Nix is already installed for the Smode GLU paths).
+if ! need quickshell; then
+  if ! need nix; then
+    curl -L https://nixos.org/nix/install | sh -s -- --daemon --yes
+    . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+  fi
+  nix-channel --update nixpkgs
+  nix-env -iA nixpkgs.quickshell
+fi

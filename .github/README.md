@@ -2,7 +2,7 @@
 
 # Dotfiles
 
-Plain dotfiles managed with [yadm](https://yadm.io/), bootstrapped with apt + Flatpak (no Nix / Home Manager).
+Plain dotfiles managed with [yadm](https://yadm.io/), bootstrapped with apt + Flatpak (no Home Manager).
 
 ## Install on a new machine
 
@@ -11,7 +11,20 @@ sudo apt install yadm
 yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 ```
 
-`bootstrap` adds the PPAs in `ppas.txt` (default: `ppa:mixxx/mixxx`), then installs everything in `packages.txt`, `flatpaks.txt` and the few CLI tools in `extras.sh` that aren't in Ubuntu apt. To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
+`bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`, `ppa:cppiber/hyprland`), installs `packages.txt` and `flatpaks.txt`, installs the few CLI tools missing from Ubuntu apt in `extras.sh` (including Quickshell via nixpkgs), then runs `install-nought.sh`. To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
+
+## Try Nought (Hyprland + Quickshell)
+
+`install-nought.sh` clones [Nought](https://github.com/0xbbuddha/Nought) into `~/hypr_nothing`, copies only its `hypr/`, `quickshell/nothing/`, `theme/` and `scripts/` into `~/.config` (backing up anything already there on first install), and registers a "Nothing" Wayland session for GDM. Your yadm-managed configs are never replaced. Log out and pick **Nothing** in GDM's session menu; GNOME stays the default session.
+
+## Clean removal
+
+```bash
+~/.config/yadm/unbootstrap        # asks for confirmation
+~/.config/yadm/unbootstrap --yes
+```
+
+Removes everything bootstrap installed (apt packages, PPAs, Flatpaks, extras binaries, Quickshell and the Nought trial). Keeps yadm, Nix (for the Smode GLU paths), yadm-managed dotfiles and Flatpak app data.
 
 ## Update existing machine
 
