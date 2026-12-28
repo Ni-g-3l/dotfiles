@@ -64,7 +64,7 @@ mkdir -p "$HOME/.local/share/glib-2.0/schemas"
 cp "$HOME/.local/share/gnome-shell/extensions/$UUID/schemas/org.gnome.shell.extensions.super-key.gschema.xml" \
    "$HOME/.local/share/glib-2.0/schemas/"
 glib-compile-schemas "$HOME/.local/share/glib-2.0/schemas/"
-gsettings set org.gnome.shell.extensions.super-key overlay-key-action 'vicinae'
+gsettings set org.gnome.shell.extensions.super-key overlay-key-action 'vicinae toggle'
 python3 - "$UUID" <<'PY'
 import ast, subprocess, sys
 uuid = sys.argv[1]
