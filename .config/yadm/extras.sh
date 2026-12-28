@@ -40,3 +40,12 @@ fi
 if ! need vicinae; then
   curl -fsSL https://vicinae.com/install | bash -s -- --prefix "$HOME/.local"
 fi
+
+if ! need windscribe; then
+  arch="$(dpkg --print-architecture)"
+  deb="$(curl -fsSL https://api.github.com/repos/Windscribe/Desktop-App/releases/latest \
+    | ARCH="$arch" python3 -c 'import json,os,sys; a=json.load(sys.stdin)["assets"]; print(next(x["browser_download_url"] for x in a if x["name"].startswith("windscribe_") and ("_"+os.environ["ARCH"]+".deb") in x["name"] and "cli" not in x["name"]))')"
+  curl -fL "$deb" -o /tmp/opencode/windscribe.deb
+  sudo apt-get install -y /tmp/opencode/windscribe.deb
+  rm -f /tmp/opencode/windscribe.deb
+fi

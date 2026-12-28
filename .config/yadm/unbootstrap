@@ -41,6 +41,7 @@ if command -v add-apt-repository >/dev/null 2>&1; then
   done < ppas.txt
 fi
 sudo apt-get update
+sudo apt-get purge -y windscribe 2>/dev/null || true
 grep -vE '^(#|$|yadm$)' packages.txt | sudo xargs -r apt-get purge -y
 sudo apt-get autoremove --purge -y
 

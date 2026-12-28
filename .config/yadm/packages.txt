@@ -12,6 +12,7 @@ docker-compose-plugin
 eza
 file
 flatpak
+fonts-jetbrains-mono
 fuse3
 git
 gnome-screenshot

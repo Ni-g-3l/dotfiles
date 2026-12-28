@@ -26,6 +26,9 @@ gsettings set "$KEY" highlight-background-color '#ebdbb2'
 gsettings set "$KEY" highlight-foreground-color '#282828'
 
 gsettings set org.gnome.desktop.interface icon-theme 'gruvbox-dark-icons-gtk'
+gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita'
+gsettings set org.gnome.desktop.interface font-name 'JetBrains Mono NL 10'
+gsettings set org.gnome.desktop.interface document-font-name 'Sans 10'
 
 # Gruvbox GTK/Shell theme: soft colors, 2px window outline, macOS buttons.
 GTK_REPO="$HOME/.local/share/gruvbox-gtk-theme"
