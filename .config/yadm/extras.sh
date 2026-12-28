@@ -36,12 +36,3 @@ fi
 if ! need zellij || ! need rio; then
   cargo install --locked zellij rioterm
 fi
-
-# Quickshell >= 0.3 needs Qt >= 6.6; Ubuntu 24.04 ships Qt 6.4, so use the
-# self-contained AppImage (bundles Qt, no FUSE or Nix needed).
-if ! need quickshell; then
-  url="$(curl -fsSL https://api.github.com/repos/pkgforge-dev/Quickshell-AppImage/releases/latest \
-    | python3 -c 'import json,sys; print(next(a["browser_download_url"] for a in json.load(sys.stdin)["assets"] if a["name"].endswith(".AppImage") and ("x86_64" in a["name"] or "amd64" in a["name"])))')"
-  curl -fL "$url" -o "$HOME/.local/bin/quickshell"
-  chmod +x "$HOME/.local/bin/quickshell"
-fi

@@ -1,34 +1,18 @@
 #!/usr/bin/env bash
-# Undo bootstrap + install-nought.sh. Leaves yadm, Nix (Smode GLU paths),
+# Undo bootstrap. Leaves yadm, Nix (Smode GLU paths),
 # yadm-managed dotfiles and app data (flatpak ~/.var/app) alone.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 if [[ "${1:-}" != "--yes" ]]; then
   echo "This purges the apt packages, PPAs and Flatpaks from bootstrap,"
-  echo "removes the extras binaries and the Nought trial."
+  echo "and removes the extras binaries."
   read -r -p "Continue? [y/N] " answer
   [[ "$answer" == y || "$answer" == Y ]] || exit 0
 fi
 
-# 1. Nought session, config copies (restoring pre-install backups) and clone.
-CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
-sudo rm -f /usr/local/bin/nothing-session /usr/share/wayland-sessions/nothing.desktop
-for dir in quickshell/nothing hypr theme scripts; do
-  dest="$CONFIG_DIR/$dir"
-  if [ -f "$CONFIG_DIR/.nought-installed" ]; then
-    latest="$(ls -d "$dest".bak-* 2>/dev/null | sort -V | tail -1 || true)"
-    rm -rf "$dest"
-    if [ -n "$latest" ]; then
-      mv "$latest" "$dest"
-    fi
-  fi
-done
-rm -f "$CONFIG_DIR/.nought-installed"
-rm -rf "$HOME/hypr_nothing"
-
-# 2. Extras binaries and the yazi apt repo.
-rm -f "$HOME/.local/bin/quickshell" "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
+# 1. Extras binaries and the yazi/docker apt repos.
+rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
 rm -rf "$HOME/.local/zed.app"
 rm -f "$HOME/.local/share/applications/dev.zed.Zed.desktop"
 if command -v cargo >/dev/null 2>&1; then
@@ -37,7 +21,7 @@ fi
 sudo rm -f /etc/apt/sources.list.d/yazi.list /usr/share/keyrings/yazi-keyring.gpg
 sudo rm -f /etc/apt/sources.list.d/docker.list /etc/apt/keyrings/docker.asc
 
-# 3. Flatpaks (app data in ~/.var/app is kept).
+# 2. Flatpaks (app data in ~/.var/app is kept).
 if [ -x /usr/bin/flatpak ]; then
   while IFS= read -r app; do
     [[ -z "$app" || "$app" == \#* ]] && continue
@@ -45,7 +29,7 @@ if [ -x /usr/bin/flatpak ]; then
   done < flatpaks.txt
 fi
 
-# 4. PPAs and apt packages (keep yadm so this repo stays usable).
+# 3. PPAs and apt packages (keep yadm so this repo stays usable).
 if command -v add-apt-repository >/dev/null 2>&1; then
   while IFS= read -r ppa; do
     [[ -z "$ppa" || "$ppa" == \#* ]] && continue
