@@ -10,6 +10,7 @@ docker-ce
 docker-ce-cli
 docker-compose-plugin
 eza
+fastfetch
 file
 flatpak
 fonts-jetbrains-mono

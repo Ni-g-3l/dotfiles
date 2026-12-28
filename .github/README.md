@@ -11,7 +11,7 @@ sudo apt install yadm
 yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 ```
 
-`bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`) and Docker's official apt repo, then installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, Windscribe via its latest `.deb`, Vicinae, plus starship, lazygit, task, yazi, zellij). `keybindings.sh` hides the dock, auto-hides the top bar, binds `Super` to Vicinae and registers the shortcuts. To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
+`bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`, `ppa:zhangsongcui3371/fastfetch`) and Docker's official apt repo, then installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, Windscribe via its latest `.deb`, Vicinae, plus starship, lazygit, task, yazi, zellij). `keybindings.sh` hides the dock, auto-hides the top bar, binds `Super` to Vicinae and registers the shortcuts. To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
 
 ## Gruvbox Dark terminal + icons
 
