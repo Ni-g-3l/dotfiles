@@ -15,7 +15,7 @@ yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 
 ## NothingOS GNOME theme
 
-The GTK + Shell CSS and wallpapers are tracked directly in this repo under `~/.themes/NothingOS-*` and `~/Pictures/NothingOS` (no external clone). `install-theme.sh` applies them via the `user-theme` extension; previous theme settings are saved to `~/.local/state/nothing-gnome-prev` and restored by `unbootstrap`.
+A Nothing OS look (black/white + `#d71921` red) is tracked directly in this repo: GTK3/Shell themes in `~/.themes/NothingOS-*`, GTK4/libadwaita + GTK3 color overrides in `~/.config/gtk-{3,4}.0/gtk.css`, and wallpapers in `~/Pictures/NothingOS`. `install-theme.sh` applies them with `Papirus-Dark` icons and Inter/Space Grotesk fonts (installed from `packages.txt`); previous settings are saved to `~/.local/state/nothing-gnome-prev` and restored by `unbootstrap`.
 
 ## Clean removal
 
