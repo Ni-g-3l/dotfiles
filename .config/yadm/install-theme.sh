@@ -11,8 +11,11 @@ if [ ! -f "$STATE" ]; then
     gsettings get "$SCHEMA" icon-theme | tr -d "'"
     gsettings get "$SCHEMA" font-name | tr -d "'"
     gsettings get "$SCHEMA" document-font-name | tr -d "'"
+    gsettings get "$SCHEMA" color-scheme | tr -d "'"
   } > "$STATE"
 fi
+
+gsettings set "$SCHEMA" color-scheme 'prefer-dark'
 
 gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com 2>/dev/null || true
 gsettings set "$SCHEMA" gtk-theme 'NothingOS-GTK'

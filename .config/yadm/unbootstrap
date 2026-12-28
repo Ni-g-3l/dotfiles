@@ -20,6 +20,7 @@ if [ -f "$STATE" ]; then
   [ -n "${prev[2]:-}" ] && gsettings set org.gnome.desktop.interface icon-theme "${prev[2]}"
   [ -n "${prev[3]:-}" ] && gsettings set org.gnome.desktop.interface font-name "${prev[3]}"
   [ -n "${prev[4]:-}" ] && gsettings set org.gnome.desktop.interface document-font-name "${prev[4]}"
+  [ -n "${prev[5]:-}" ] && gsettings set org.gnome.desktop.interface color-scheme "${prev[5]}"
   rm -f "$STATE"
 fi
 
