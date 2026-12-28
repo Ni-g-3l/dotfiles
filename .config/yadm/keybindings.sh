@@ -70,6 +70,7 @@ fi
 # so use the "Super Key" extension to run Vicinae on Super.
 UUID=super-key@tommimon.github.com
 TOPBAR_UUID=hidetopbar@mathieu.bidon.ca
+VICINAE_UUID=vicinae@dagimg-dot
 gsettings set org.gnome.mutter overlay-key 'Super_L'
 if [ ! -d "$HOME/.local/share/gnome-shell/extensions/$UUID" ]; then
   curl -fsSL 'https://extensions.gnome.org/download-extension/super-key@tommimon.github.com.shell-extension.zip?version_tag=75901' \
@@ -81,18 +82,23 @@ if [ ! -d "$HOME/.local/share/gnome-shell/extensions/$TOPBAR_UUID" ]; then
     -o /tmp/opencode/hidetopbar.zip
   gnome-extensions install --force /tmp/opencode/hidetopbar.zip
 fi
+if [ ! -d "$HOME/.local/share/gnome-shell/extensions/$VICINAE_UUID" ]; then
+  curl -fsSL 'https://extensions.gnome.org/download-extension/vicinae@dagimg-dot.shell-extension.zip?version_tag=80370' \
+    -o /tmp/opencode/vicinae-ext.zip
+  gnome-extensions install --force /tmp/opencode/vicinae-ext.zip
+fi
 mkdir -p "$HOME/.local/share/glib-2.0/schemas"
-cp "$HOME/.local/share/gnome-shell/extensions/$UUID/schemas/org.gnome.shell.extensions.super-key.gschema.xml" \
-   "$HOME/.local/share/glib-2.0/schemas/"
-cp "$HOME/.local/share/gnome-shell/extensions/$TOPBAR_UUID/schemas/org.gnome.shell.extensions.hidetopbar.gschema.xml" \
-   "$HOME/.local/share/glib-2.0/schemas/"
+for ext in "$UUID" "$TOPBAR_UUID" "$VICINAE_UUID"; do
+  cp "$HOME/.local/share/gnome-shell/extensions/$ext/schemas/"*.gschema.xml \
+     "$HOME/.local/share/glib-2.0/schemas/"
+done
 glib-compile-schemas "$HOME/.local/share/glib-2.0/schemas/"
 gsettings set org.gnome.shell.extensions.super-key overlay-key-action 'vicinae toggle'
 # Hover-reveal creates a pointer barrier that traps the cursor on stacked dual monitors.
 gsettings set org.gnome.shell.extensions.hidetopbar mouse-sensitive false
 gsettings set org.gnome.shell.extensions.hidetopbar enable-intellihide false
 gsettings set org.gnome.shell.extensions.hidetopbar shortcut-keybind "['<Super>t']"
-python3 - "$UUID" "$TOPBAR_UUID" <<'PY'
+python3 - "$UUID" "$TOPBAR_UUID" "$VICINAE_UUID" <<'PY'
 import ast, subprocess, sys
 cur = subprocess.check_output(['gsettings', 'get', 'org.gnome.shell', 'enabled-extensions'], text=True).strip()
 items = ast.literal_eval(cur)
