@@ -19,6 +19,7 @@ hugo
 libglu1-mesa-dev
 mesa-utils
 micro
+mixxx
 net-tools
 ripgrep
 xclip

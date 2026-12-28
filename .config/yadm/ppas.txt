@@ -1,0 +1,2 @@
+# PPAs added before packages.txt; change the address here to use a custom PPA.
+ppa:mixxx/mixxx

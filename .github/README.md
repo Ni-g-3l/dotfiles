@@ -11,7 +11,7 @@ sudo apt install yadm
 yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 ```
 
-`bootstrap` installs everything in `packages.txt`, `flatpaks.txt` and the few CLI tools in `extras.sh` that aren't in Ubuntu apt. To add a dependency, add one line to the matching list and run `yadm bootstrap`.
+`bootstrap` adds the PPAs in `ppas.txt` (default: `ppa:mixxx/mixxx`), then installs everything in `packages.txt`, `flatpaks.txt` and the few CLI tools in `extras.sh` that aren't in Ubuntu apt. To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
 
 ## Update existing machine
 
