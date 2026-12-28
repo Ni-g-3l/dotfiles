@@ -60,3 +60,4 @@ case ":$PATH:" in
 esac
 
 command -v fastfetch >/dev/null && fastfetch
+[ -x "$HOME/.config/fastfetch/quote.sh" ] && "$HOME/.config/fastfetch/quote.sh"
