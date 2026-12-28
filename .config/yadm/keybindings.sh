@@ -54,24 +54,37 @@ gnome-extensions disable zorin-taskbar@zorinos.com 2>/dev/null || true
 # Bare Super is Mutter's overlay-key; gsd cannot bind modifier-only shortcuts,
 # so use the "Super Key" extension to run Vicinae on Super.
 UUID=super-key@tommimon.github.com
+TOPBAR_UUID=hidetopbar@mathieu.bidon.ca
 gsettings set org.gnome.mutter overlay-key 'Super_L'
 if [ ! -d "$HOME/.local/share/gnome-shell/extensions/$UUID" ]; then
   curl -fsSL 'https://extensions.gnome.org/download-extension/super-key@tommimon.github.com.shell-extension.zip?version_tag=75901' \
     -o /tmp/opencode/super-key.zip
   gnome-extensions install --force /tmp/opencode/super-key.zip
 fi
+if [ ! -d "$HOME/.local/share/gnome-shell/extensions/$TOPBAR_UUID" ]; then
+  curl -fsSL 'https://extensions.gnome.org/download-extension/hidetopbar@mathieu.bidon.ca.shell-extension.zip?version_tag=78172' \
+    -o /tmp/opencode/hidetopbar.zip
+  gnome-extensions install --force /tmp/opencode/hidetopbar.zip
+fi
 mkdir -p "$HOME/.local/share/glib-2.0/schemas"
 cp "$HOME/.local/share/gnome-shell/extensions/$UUID/schemas/org.gnome.shell.extensions.super-key.gschema.xml" \
    "$HOME/.local/share/glib-2.0/schemas/"
+cp "$HOME/.local/share/gnome-shell/extensions/$TOPBAR_UUID/schemas/org.gnome.shell.extensions.hidetopbar.gschema.xml" \
+   "$HOME/.local/share/glib-2.0/schemas/"
 glib-compile-schemas "$HOME/.local/share/glib-2.0/schemas/"
 gsettings set org.gnome.shell.extensions.super-key overlay-key-action 'vicinae toggle'
-python3 - "$UUID" <<'PY'
+gsettings set org.gnome.shell.extensions.hidetopbar mouse-sensitive true
+gsettings set org.gnome.shell.extensions.hidetopbar enable-intellihide false
+python3 - "$UUID" "$TOPBAR_UUID" <<'PY'
 import ast, subprocess, sys
-uuid = sys.argv[1]
 cur = subprocess.check_output(['gsettings', 'get', 'org.gnome.shell', 'enabled-extensions'], text=True).strip()
 items = ast.literal_eval(cur)
-if uuid not in items:
-    items.append(uuid)
+changed = False
+for uuid in sys.argv[1:]:
+    if uuid not in items:
+        items.append(uuid)
+        changed = True
+if changed:
     formatted = '[' + ', '.join("'" + i + "'" for i in items) + ']'
     subprocess.check_call(['gsettings', 'set', 'org.gnome.shell', 'enabled-extensions', formatted])
 PY
