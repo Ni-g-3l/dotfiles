@@ -27,6 +27,18 @@ gsettings set "$KEY" highlight-foreground-color '#282828'
 
 gsettings set org.gnome.desktop.interface icon-theme 'gruvbox-dark-icons-gtk'
 
+# Gruvbox GTK/Shell theme: soft colors, 2px window outline, macOS buttons.
+GTK_REPO="$HOME/.local/share/gruvbox-gtk-theme"
+if [ ! -d "$GTK_REPO/.git" ]; then
+  git clone --depth=1 https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme.git "$GTK_REPO"
+else
+  git -C "$GTK_REPO" pull --ff-only
+fi
+"$GTK_REPO/themes/install.sh" -c dark --tweaks soft outline macos -l
+gsettings set org.gnome.desktop.interface gtk-theme 'Gruvbox-Dark-Soft'
+gsettings set org.gnome.shell.extensions.user-theme name 'Gruvbox-Dark-Soft'
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+
 WALLPAPER="$HOME/Pictures/Wallpapers/gruvbox-wallhaven-2e2xyx.jpg"
 if [ -f "$WALLPAPER" ]; then
   gsettings set org.gnome.desktop.background picture-uri "file://$WALLPAPER"

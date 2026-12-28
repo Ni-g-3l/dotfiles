@@ -19,6 +19,7 @@ gnome-shell-extensions
 gnome-terminal
 gnome-tweaks
 gnupg2
+gtk2-engines-murrine
 htop
 hugo
 libglu1-mesa-dev
@@ -27,6 +28,7 @@ micro
 mixxx
 net-tools
 ripgrep
+sassc
 xclip
 yadm
 zoxide

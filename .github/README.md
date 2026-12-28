@@ -15,7 +15,7 @@ yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 
 ## Gruvbox Dark terminal + icons
 
-`terminal-theme.sh` applies the [Gruvbox Dark](https://terminalcolors.com/themes/gruvbox/dark/) palette to GNOME Terminal (`#282828` background, `#ebdbb2` foreground, 16-color palette) and installs the `gruvbox-dark-icons-gtk` icon theme.
+`terminal-theme.sh` applies the [Gruvbox Dark](https://terminalcolors.com/themes/gruvbox/dark/) palette to GNOME Terminal (`#282828` background, `#ebdbb2` foreground, 16-color palette), installs `gruvbox-dark-icons-gtk`, sets the Gruvbox wallpaper, and builds [Gruvbox GTK/Shell theme](https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme) with `soft`, 2px `outline` and `macos` window buttons (`Gruvbox-Dark-Soft`, `--libadwaita`). Requires `sassc` and `gtk2-engines-murrine` from `packages.txt`.
 
 ## Clean removal
 

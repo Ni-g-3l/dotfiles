@@ -12,7 +12,8 @@ if [[ "${1:-}" != "--yes" ]]; then
 fi
 
 # 1. Extras binaries, icon theme and the yazi/docker apt repos.
-rm -rf "$HOME/.icons/gruvbox-dark-icons-gtk"
+rm -rf "$HOME/.icons/gruvbox-dark-icons-gtk" "$HOME/.local/share/gruvbox-gtk-theme" "$HOME/.themes/Gruvbox-Dark-Soft"
+[ -L "$HOME/.config/gtk-4.0" ] && rm -f "$HOME/.config/gtk-4.0"
 rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
 rm -rf "$HOME/.local/zed.app"
 rm -f "$HOME/.local/share/applications/dev.zed.Zed.desktop"
