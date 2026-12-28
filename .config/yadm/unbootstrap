@@ -16,7 +16,7 @@ rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/t
 rm -rf "$HOME/.local/zed.app"
 rm -f "$HOME/.local/share/applications/dev.zed.Zed.desktop"
 if command -v cargo >/dev/null 2>&1; then
-  cargo uninstall zellij rioterm 2>/dev/null || true
+  cargo uninstall zellij 2>/dev/null || true
 fi
 sudo rm -f /etc/apt/sources.list.d/yazi.list /usr/share/keyrings/yazi-keyring.gpg
 sudo rm -f /etc/apt/sources.list.d/docker.list /etc/apt/keyrings/docker.asc

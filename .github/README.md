@@ -11,7 +11,7 @@ sudo apt install yadm
 yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 ```
 
-`bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`) and Docker's official apt repo, then installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the CLI tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, plus starship, lazygit, task, yazi, zellij, rio). To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
+`bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`) and Docker's official apt repo, then installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the CLI tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, plus starship, lazygit, task, yazi, zellij). To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
 
 ## Clean removal
 
@@ -32,6 +32,6 @@ yadm bootstrap      # or ~/.config/yadm/update.sh for apt/flatpak upgrades
 ## Included configs
 
 * bash (`.bashrc`, `.profile`)
-* bottom, micro, nix, rio, starship, zed, zellij
+* bottom, micro, nix, starship, zed, zellij
 * nvim (`.config/nvim/init.vim`)
 * `.gitconfig`

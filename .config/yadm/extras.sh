@@ -33,6 +33,6 @@ if ! need cargo; then
   . "$HOME/.cargo/env"
 fi
 
-if ! need zellij || ! need rio; then
-  cargo install --locked zellij rioterm
+if ! need zellij; then
+  cargo install --locked zellij
 fi
