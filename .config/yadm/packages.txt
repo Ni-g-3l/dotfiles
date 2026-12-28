@@ -7,8 +7,13 @@ cava
 clang
 cliphist
 cmake
+containerd.io
 curl
 dolphin
+docker-buildx-plugin
+docker-ce
+docker-ce-cli
+docker-compose-plugin
 eza
 fd-find
 file
