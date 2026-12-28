@@ -14,7 +14,11 @@
       "key": "Hour",
       "format": "{hour-pretty}:{minute-pretty}"
     },
-    "user",
+    {
+      "type": "title",
+      "key": "User",
+      "format": "{user-name}"
+    },
     {
       "type": "title",
       "key": "Hostname",
@@ -25,7 +29,7 @@
     {
       "type": "command",
       "key": "Quote",
-      "command": "~/.config/fastfetch/quote.sh"
+      "text": "~/.config/fastfetch/quote.sh"
     }
   ]
 }
