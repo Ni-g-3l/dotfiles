@@ -31,7 +31,9 @@ rm -rf "$HOME/hypr_nothing"
 if command -v nix-env >/dev/null 2>&1 && nix-env -q 2>/dev/null | grep -q '^quickshell-'; then
   nix-env --uninstall quickshell
 fi
-rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task"
+rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
+rm -rf "$HOME/.local/zed.app"
+rm -f "$HOME/.local/share/applications/dev.zed.Zed.desktop"
 if command -v cargo >/dev/null 2>&1; then
   cargo uninstall zellij rioterm 2>/dev/null || true
 fi

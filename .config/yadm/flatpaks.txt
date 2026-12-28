@@ -6,5 +6,4 @@ com.spotify.Client
 com.bitwarden.desktop
 com.bambulab.BambuStudio
 org.freecad.FreeCAD
-dev.zed.Zed
 app.zen_browser.zen
