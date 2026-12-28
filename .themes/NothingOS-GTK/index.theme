@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Theme
+Name=NothingOS-GTK
+Comment=Nothing-inspired GTK theme
+
+[Settings]
+gtk-theme-name=NothingOS-GTK
