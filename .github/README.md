@@ -11,7 +11,7 @@ sudo apt install yadm
 yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 ```
 
-`bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`, `ppa:cppiber/hyprland`), installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, Quickshell via nixpkgs, plus the CLI extras) before `install-nought.sh`. To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
+`bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`, `ppa:cppiber/hyprland`), installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, Quickshell via a self-contained AppImage, plus the CLI extras) before `install-nought.sh`. No Nix is required by the bootstrap. To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
 
 ## Try Nought (Hyprland + Quickshell)
 

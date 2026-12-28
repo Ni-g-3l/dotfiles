@@ -38,12 +38,10 @@ if ! need zellij || ! need rio; then
 fi
 
 # Quickshell >= 0.3 needs Qt >= 6.6; Ubuntu 24.04 ships Qt 6.4, so use the
-# nixpkgs build (Nix is already installed for the Smode GLU paths).
+# self-contained AppImage (bundles Qt, no FUSE or Nix needed).
 if ! need quickshell; then
-  if ! need nix; then
-    curl -L https://nixos.org/nix/install | sh -s -- --daemon --yes
-    . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-  fi
-  nix-channel --update nixpkgs
-  nix-env -iA nixpkgs.quickshell
+  url="$(curl -fsSL https://api.github.com/repos/pkgforge-dev/Quickshell-AppImage/releases/latest \
+    | python3 -c 'import json,sys; print(next(a["browser_download_url"] for a in json.load(sys.stdin)["assets"] if a["name"].endswith(".AppImage") and ("x86_64" in a["name"] or "amd64" in a["name"])))')"
+  curl -fL "$url" -o "$HOME/.local/bin/quickshell"
+  chmod +x "$HOME/.local/bin/quickshell"
 fi

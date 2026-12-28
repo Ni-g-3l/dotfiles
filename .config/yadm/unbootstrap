@@ -28,10 +28,7 @@ rm -f "$CONFIG_DIR/.nought-installed"
 rm -rf "$HOME/hypr_nothing"
 
 # 2. Extras binaries and the yazi apt repo.
-if command -v nix-env >/dev/null 2>&1 && nix-env -q 2>/dev/null | grep -q '^quickshell-'; then
-  nix-env --uninstall quickshell
-fi
-rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
+rm -f "$HOME/.local/bin/quickshell" "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
 rm -rf "$HOME/.local/zed.app"
 rm -f "$HOME/.local/share/applications/dev.zed.Zed.desktop"
 if command -v cargo >/dev/null 2>&1; then
