@@ -13,10 +13,6 @@ yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 
 `bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`) and Docker's official apt repo, then installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the CLI tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, plus starship, lazygit, task, yazi, zellij, rio). To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
 
-## Agata GTK theme
-
-`install-theme.sh` installs the [Agata GTK theme](https://github.com/deividsonorio/agata-gtk-theme) in **Gruvbox Dark** (`--libadwaita`) via its upstream installer and enables the `user-theme` extension. Previous gsettings are saved to `~/.local/state/agata-theme-prev` and restored by `unbootstrap`.
-
 ## Clean removal
 
 ```bash
