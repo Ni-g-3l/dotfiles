@@ -25,6 +25,9 @@ htop
 hugo
 jq
 libglu1-mesa-dev
+libavcodec-dev
+libavformat-dev
+libavutil-dev
 mesa-utils
 micro
 mixxx
