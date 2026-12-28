@@ -39,7 +39,7 @@ upsert() {
 }
 
 upsert 'Terminal'   '<Control>twosuperior' 'gnome-terminal'
-upsert 'Screenshot' '<Super>s'             'gnome-screenshot --interactive'
+upsert 'Screenshot' '<Super><Shift>s'      'gnome-screenshot --interactive'
 upsert 'Explorer'   '<Super>e'             'nautilus'
 
 formatted="["
