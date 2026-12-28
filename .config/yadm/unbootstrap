@@ -11,7 +11,17 @@ if [[ "${1:-}" != "--yes" ]]; then
   [[ "$answer" == y || "$answer" == Y ]] || exit 0
 fi
 
-# 1. Extras binaries and the yazi/docker apt repos.
+# 1. NothingOS GNOME theme (restore previous gsettings).
+STATE="$HOME/.local/state/nothing-gnome-prev"
+if [ -f "$STATE" ]; then
+  read -r prev_gtk prev_shell < "$STATE"
+  gsettings set org.gnome.desktop.interface gtk-theme "$prev_gtk"
+  gsettings set org.gnome.shell.extensions.user-theme name "$prev_shell"
+fi
+rm -rf "$HOME/.themes/NothingOS-GTK" "$HOME/.themes/NothingOS-Shell" \
+       "$HOME/Pictures/NothingOS" "$HOME/nothingos-gnome-manjaro" "$STATE"
+
+# 2. Extras binaries and the yazi/docker apt repos.
 rm -f "$HOME/.local/bin/starship" "$HOME/.local/bin/lazygit" "$HOME/.local/bin/task" "$HOME/.local/bin/zed"
 rm -rf "$HOME/.local/zed.app"
 rm -f "$HOME/.local/share/applications/dev.zed.Zed.desktop"
@@ -21,7 +31,7 @@ fi
 sudo rm -f /etc/apt/sources.list.d/yazi.list /usr/share/keyrings/yazi-keyring.gpg
 sudo rm -f /etc/apt/sources.list.d/docker.list /etc/apt/keyrings/docker.asc
 
-# 2. Flatpaks (app data in ~/.var/app is kept).
+# 3. Flatpaks (app data in ~/.var/app is kept).
 if [ -x /usr/bin/flatpak ]; then
   while IFS= read -r app; do
     [[ -z "$app" || "$app" == \#* ]] && continue
@@ -29,7 +39,7 @@ if [ -x /usr/bin/flatpak ]; then
   done < flatpaks.txt
 fi
 
-# 3. PPAs and apt packages (keep yadm so this repo stays usable).
+# 4. PPAs and apt packages (keep yadm so this repo stays usable).
 if command -v add-apt-repository >/dev/null 2>&1; then
   while IFS= read -r ppa; do
     [[ -z "$ppa" || "$ppa" == \#* ]] && continue

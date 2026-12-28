@@ -13,6 +13,10 @@ yadm clone --bootstrap git@github.com:Ni-g-3l/dotfiles.git
 
 `bootstrap` adds the PPAs in `ppas.txt` (`ppa:mixxx/mixxx`) and Docker's official apt repo, then installs `packages.txt` and `flatpaks.txt`, then `extras.sh` installs the CLI tools missing from Ubuntu apt (Zed via `zed.dev/install.sh`, plus starship, lazygit, task, yazi, zellij, rio). To add a dependency or change a PPA address, edit the matching list and run `yadm bootstrap`.
 
+## NothingOS GNOME theme
+
+`install-nothing-gnome.sh` applies the GTK + Shell CSS and wallpapers from [nothingos-gnome-manjaro](https://github.com/HyenaDesign/nothingos-gnome-manjaro) via the `user-theme` extension (Eww is X11-only and skipped). Previous theme settings are saved to `~/.local/state/nothing-gnome-prev` and restored by `unbootstrap`.
+
 ## Clean removal
 
 ```bash
