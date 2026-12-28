@@ -42,6 +42,11 @@ gsettings set org.gnome.desktop.interface gtk-theme 'Gruvbox-Dark-Soft'
 gsettings set org.gnome.shell.extensions.user-theme name 'Gruvbox-Dark-Soft'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
+# Let Flatpak GTK3 apps see the theme too.
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak override --user --filesystem="$HOME/.themes" --env=GTK_THEME=Gruvbox-Dark-Soft 2>/dev/null || true
+fi
+
 if command -v vicinae >/dev/null 2>&1; then
   vicinae theme set gruvbox-dark
 fi
