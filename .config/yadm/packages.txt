@@ -21,7 +21,6 @@ gnome-shell-extensions
 gnome-terminal
 gnome-tweaks
 gnupg2
-gtk2-engines-murrine
 htop
 hugo
 jq
@@ -31,7 +30,6 @@ micro
 mixxx
 net-tools
 ripgrep
-sassc
 xclip
 yadm
 zoxide

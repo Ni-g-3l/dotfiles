@@ -1,5 +1,5 @@
 #!/bin/sh
-# Apply Gruvbox Dark terminal palette (terminalcolors.com) and Gruvbox-Dark icons.
+# Apply the vendored Gruvbox Dark terminal palette, icons, fonts and GTK/Shell theme.
 set -eu
 
 ICONS="$HOME/.icons/gruvbox-dark-icons-gtk"
@@ -29,15 +29,6 @@ gsettings set org.gnome.desktop.interface icon-theme 'gruvbox-dark-icons-gtk'
 gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita'
 gsettings set org.gnome.desktop.interface font-name 'JetBrains Mono NL 10'
 gsettings set org.gnome.desktop.interface document-font-name 'Sans 10'
-
-# Gruvbox GTK/Shell theme: soft colors, 2px window outline, macOS buttons.
-GTK_REPO="$HOME/.local/share/gruvbox-gtk-theme"
-if [ ! -d "$GTK_REPO/.git" ]; then
-  git clone --depth=1 https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme.git "$GTK_REPO"
-else
-  git -C "$GTK_REPO" pull --ff-only
-fi
-"$GTK_REPO/themes/install.sh" -c dark --tweaks soft outline macos -l
 gsettings set org.gnome.desktop.interface gtk-theme 'Gruvbox-Dark-Soft'
 gsettings set org.gnome.shell.extensions.user-theme name 'Gruvbox-Dark-Soft'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
@@ -57,4 +48,4 @@ if [ -f "$WALLPAPER" ]; then
   gsettings set org.gnome.desktop.background picture-uri-dark "file://$WALLPAPER"
   gsettings set org.gnome.desktop.background picture-options 'zoom'
 fi
-echo "Gruvbox Dark terminal palette, icons and wallpaper applied."
+echo "Gruvbox Dark terminal, icons and theme applied."
