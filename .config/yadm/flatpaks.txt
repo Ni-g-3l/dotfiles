@@ -8,3 +8,4 @@ com.bambulab.BambuStudio
 org.freecad.FreeCAD
 app.zen_browser.zen
 ai.opencode.opencode
+fr.handbrake.ghb
